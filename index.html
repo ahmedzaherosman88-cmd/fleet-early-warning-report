@@ -1680,7 +1680,7 @@ document.addEventListener("change",async e=>{const t=e.target;if(t.dataset.acr){
 const banner0=banner;banner=()=>AUTH.only?`<b>${esc(AUTH.name||AUTH.sap)}</b> <button data-auth="out">تسجيل الخروج</button>`:(SHOW()&&AUTH.sap?`<b>${esc(AUTH.name||AUTH.sap)}</b>${AUTH.lock&&T.length&&!T.some(t=>t.emp===AUTH.sap)?` <span class="lerr">لا توجد مهام مسجلة على رقم الساب ${esc(AUTH.sap)}. تأكد من الرقم الذي سجلت به.</span>`:""} <button data-auth="pw">كلمة المرور</button> <button data-auth="out">تسجيل الخروج</button> · `:"")+banner0();
 const render0=render;render=function(){if(SHOW()&&AUTH.sap){AUTH.lock=AUTH.role==="emp";if(AUTH.role!=="admin")ui.role=AUTH.role;if(AUTH.lock)ui.emp=AUTH.sap}render0();if(SHOW()&&AUTH.sap&&AUTH.role!=="admin"){$("#role").hidden=true;$("#who").hidden=true;if(AUTH.lock){ui.role="emp"}}else{$("#role").hidden=false}gate()};
 /* ───────── أداء قسم التأمين: مؤشر مدة الإصلاح ومؤشر الالتزام بتسليم المسموح ───────── */
-const IK={rep:{n:"مدة الإصلاح",t:7,c:"#0069a8"},snd:{n:"الالتزام بتسليم المسموح",t:13,c:"#d9641e"}},ip={e:"",k:"all",from:"",to:""};
+const IK={rep:{n:"مدة الإصلاح",t:7,c:"#0069a8"},snd:{n:"الالتزام بتسليم المسموح",t:12,c:"#d9641e"}},ip={e:"",k:"all",from:"",to:""};
 const ipCol=re=>XH.find(c=>re.test(gnorm(c))&&T.some(t=>t.dept==="INS"&&xd(t.x?.[c])));
 function ipCols(){return{start:ipCol(/بدايه.*عملي|تاريخ العملي|بدايه الاصلاح/)||ipCol(/بدايه/),end:finCol(),send:ipCol(/ارسال/)}}
 function ipOps(S){const C=ipCols(),days=(a,b)=>a&&b?Math.round((Date.parse(b)-Date.parse(a))/864e5):null;
